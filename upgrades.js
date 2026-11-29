@@ -18,7 +18,8 @@
     const r = $('#rootsBody img[alt="YPM Studios"]');
     if (r) r.src = LOGO;
   };
-  brand();
+  // run after the app's own DOMContentLoaded logo code
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', brand) : brand();
   const _roots = window.renderRoots;
   window.renderRoots = function () { _roots(); brand(); };
 
