@@ -1,21 +1,107 @@
-/* Command palette + autocomplete */
-#palette{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
-#palette.open{display:flex}
-.pal-box{width:min(560px,92vw);border-radius:1rem;padding:.75rem}
-.pal-box input{width:100%;margin-bottom:.5rem;font-size:.9rem}
-#palList{max-height:50vh;overflow:auto}
-.pal-row{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .75rem;border-radius:.6rem;font-size:.8rem;cursor:pointer}
-.pal-row small{opacity:.6;font-family:'JetBrains Mono',monospace;font-size:.65rem}
-.pal-row.on,.pal-row:hover{background:rgba(61,224,255,.16)}
-#acBox{display:none;position:fixed;z-index:65;min-width:180px;padding:.25rem;border-radius:.75rem;background:var(--bg-input);border:1px solid var(--border-runic);box-shadow:var(--shadow-panel)}
-/* Visible keyboard focus */
-:focus-visible{outline:2px solid var(--accent-secondary);outline-offset:2px}
-/* Day theme: fix hardcoded dark surfaces */
-body.theme-day .bg-\[\#04030c\],body.theme-day .bg-\[\#070b1e\]{background:#E7E1D2!important}
-body.theme-day .bg-slate-950\/80{background:#D9D2BF!important;color:#18181B!important}
-/* Header logo */
-#logoSlot img{filter:drop-shadow(0 0 8px rgba(61,224,255,.25))}
-body.theme-day #logoSlot{background:#0b0a1f;border-radius:.75rem;padding:.25rem .6rem}
-/* Headings: keep Cinzel on big titles only, readable small text */
-h4.font-display,.font-display.text-sm{font-family:Inter,sans-serif;letter-spacing:.02em}
-@media (max-width:1023px){body{padding-bottom:env(safe-area-inset-bottom)}}
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 1. Scroll Reveal Base & Active States */
+.ypm-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.ypm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 2. Floating Animation (Logo ya Hero images ke liye) */
+@keyframes ypmFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+img[src*="logo"], .hero img, .floating {
+  animation: ypmFloat 4s ease-in-out infinite;
+}
+
+/* 3. Interactive 3D Card & Glow Hover Effect */
+.ypm-card-fx {
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.ypm-card-fx:hover {
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.25),
+              0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+/* Mouse Spotlight Glow inside Cards */
+.ypm-card-fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ypm-card-fx:hover::before {
+  opacity: 1;
+}
+
+/* 4. Button Shine & Press Effect */
+button, .btn, a[class*="btn"] {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+button:hover, .btn:hover, a[class*="btn"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+button:active, .btn:active, a[class*="btn"]:active {
+  transform: scale(0.97);
+}
+
+button::after, .btn::after, a[class*="btn"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.55s ease;
+}
+
+button:hover::after, .btn:hover::after, a[class*="btn"]:hover::after {
+  left: 130%;
+}
+
+/* 5. Cosmic / Universe Ambient Glow Pulse */
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.7)); }
+}
+
+.ypm-glow {
+  animation: pulseGlow 3.5s infinite ease-in-out;
+}
