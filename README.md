@@ -5,17 +5,12 @@ Static site, no build step. Works on GitHub Pages.
 
 ## Structure
 - `index.html` — your existing app (see Setup)
-- `js/upgrades.js` — upgrade layer (palette, shortcuts, backup, undo, audio fixes, autocomplete, logo)
-- `css/upgrades.css` — styles for the upgrades + day-theme fixes
-- `assets/` — `logo.png` (transparent), `favicon.png`
+- `upgrades.js` — upgrade layer (palette, shortcuts, backup, undo, audio fixes, autocomplete, logo)
+- `upgrades.css` — styles for the upgrades + day-theme fixes
+- `logo.png` (transparent), `favicon.png`
 
 ## Setup
-1. Save your current page as `index.html` in this folder.
-2. In `<head>` add: `<link rel="stylesheet" href="css/upgrades.css">`
-3. Just before `</body>` (after the main `<script>`) add: `<script src="js/upgrades.js"></script>`
-4. Optional SEO, in `<head>`:
-   `<meta name="description" content="YPM Studios Universe: a shared anime multiverse story engine.">`
-   `<meta property="og:title" content="YPM Studios Universe">` `<meta property="og:image" content="assets/logo.png">`
+All files live in the repo root (flat). Upload them together: `index.html`, `upgrades.js`, `upgrades.css`, `logo.png`, `favicon.png`.
 
 ## Shortcuts
 | Key | Action |

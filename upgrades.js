@@ -5,10 +5,10 @@
   const h = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* 1. Branding: real logo, favicon, theme-color */
-  const LOGO = 'assets/logo.png';
+  const LOGO = 'logo.png';
   const head = document.head;
   head.insertAdjacentHTML('beforeend',
-    `<link rel="icon" href="assets/favicon.png"><meta name="theme-color" content="#060512">`);
+    `<link rel="icon" href="favicon.png"><meta name="theme-color" content="#060512">`);
   const brand = () => {
     const slot = $('#logoSlot');
     if (slot) {
